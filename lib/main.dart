@@ -224,6 +224,15 @@ Future<void> _initializeServices() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+    String erroreFirebase = 'Firebase avviato correttamente';
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    erroreFirebase = 'AVVIO FIREBASE: $e';
+  }
+   
     ErrorWidget.builder = (FlutterErrorDetails details) => Material(
         child: Center(
           child: SingleChildScrollView(
