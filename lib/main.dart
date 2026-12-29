@@ -224,7 +224,16 @@ Future<void> _initializeServices() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(const Ddx3xApp());
+    ErrorWidget.builder = (FlutterErrorDetails details) => Material(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Text(details.exceptionAsString()),
+          ),
+        ),
+      );
+  
+    runApp(const Ddx3xApp());
 
   await _initializeServices();
 }
