@@ -237,7 +237,7 @@ Future<void> main() async {
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
-            child: Text(details.exceptionAsString()),
+            child: Text('$erroreFirebase\n\n${details.exceptionAsString()}'),
           ),
         ),
       );
