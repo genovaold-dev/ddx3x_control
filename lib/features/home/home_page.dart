@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import 'immagini.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -12,8 +14,8 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 100,
-        title: Image.asset(
-          'assets/images/logo_orizzontale.png',
+        title: Image.memory(
+          logoBytes,
           height: 85,
           fit: BoxFit.contain,
           semanticLabel: 'Associazione DDX3X Italia ODV',
@@ -26,8 +28,8 @@ class HomePage extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
 
-            Image.asset(
-              'assets/images/dna.png',
+            Image.memory(
+              dnaBytes,
               height: 120,
             ),
 
@@ -181,12 +183,10 @@ class HomePage extends StatelessWidget {
 
                                 Navigator.pop(context);
 
-                                if (await canLaunchUrl(uri)) {
-                                  await launchUrl(
+                                await launchUrl(
                                     uri,
                                     mode: LaunchMode.externalApplication,
                                   );
-                                }
                               },
                             ),
 
@@ -212,12 +212,10 @@ class HomePage extends StatelessWidget {
 
                                 Navigator.pop(context);
 
-                                if (await canLaunchUrl(uri)) {
-                                  await launchUrl(
+                                await launchUrl(
                                     uri,
                                     mode: LaunchMode.externalApplication,
                                   );
-                                }
                               },
                             ),
 
