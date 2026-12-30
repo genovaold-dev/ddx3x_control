@@ -11,7 +11,13 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('DDX3X'),
+        toolbarHeight: 100,
+        title: Image.asset(
+          'assets/images/logo_orizzontale.png',
+          height: 85,
+          fit: BoxFit.contain,
+          semanticLabel: 'Associazione DDX3X Italia ODV',
+        ),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -20,29 +26,19 @@ class HomePage extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
 
-            const Icon(
-              Icons.favorite,
-              size: 80,
+            Image.asset(
+              'assets/images/dna.png',
+              height: 120,
             ),
 
             const SizedBox(height: 20),
 
             const Text(
-              'DDX3X',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(height: 10),
-
-            const Text(
               'Associazione DDX3X ODV',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
               ),
             ),
 
