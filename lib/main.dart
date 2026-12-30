@@ -63,6 +63,30 @@ Future<void> _openNotificationLink(RemoteMessage message) async {
   );
 }
 
+Future<void> _subscribeToTopic(FirebaseMessaging messaging) async {
+  try {
+    if (Platform.isIOS) {
+      // Su iPhone il codice APNs di Apple può arrivare in ritardo
+      var apnsToken = await messaging.getAPNSToken();
+
+      for (var i = 0; i < 30 && apnsToken == null; i++) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        apnsToken = await messaging.getAPNSToken();
+      }
+
+      if (apnsToken == null) {
+        print('DDX3X - Token APNs non disponibile');
+        return;
+      }
+    }
+
+    await messaging.subscribeToTopic('ddx3x_tutti');
+    print('DDX3X - Iscritto al topic: ddx3x_tutti');
+  } catch (e) {
+    print('DDX3X - Errore iscrizione notifiche: $e');
+  }
+}
+
 Future<void> _initializeServices() async {
   try {
     await Firebase.initializeApp(
@@ -136,29 +160,16 @@ Future<void> _initializeServices() async {
     );
 
     if (Platform.isIOS) {
-      final apnsToken = await messaging.getAPNSToken();
-
-      print('DDX3X APNs TOKEN:');
-      print(apnsToken);
-
-      if (apnsToken != null) {
-        final token = await messaging.getToken();
-
-        print('DDX3X FCM TOKEN:');
-        print(token);
-      } else {
-        print('DDX3X - Token APNs non ancora disponibile');
-      }
-    } else {
-      final token = await messaging.getToken();
-
-      print('DDX3X FCM TOKEN:');
-      print(token);
+      // Mostra le notifiche anche quando l'app è aperta
+      await messaging.setForegroundNotificationPresentationOptions(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
     }
 
-    await messaging.subscribeToTopic('ddx3x_tutti');
-
-    print('DDX3X - Iscritto al topic: ddx3x_tutti');
+    // Senza await: l'attesa di Apple non blocca il resto
+    _subscribeToTopic(messaging);
 
     messaging.onTokenRefresh.listen((token) {
       print('DDX3X - FCM TOKEN AGGIORNATO:');
@@ -224,25 +235,7 @@ Future<void> _initializeServices() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-    String erroreFirebase = 'Firebase avviato correttamente';
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  } catch (e) {
-    erroreFirebase = 'AVVIO FIREBASE: $e';
-  }
-   
-    ErrorWidget.builder = (FlutterErrorDetails details) => Material(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Text('$erroreFirebase\n\n${details.exceptionAsString()}'),
-          ),
-        ),
-      );
-  
-    runApp(const Ddx3xApp());
+  runApp(const Ddx3xApp());
 
   await _initializeServices();
 }
