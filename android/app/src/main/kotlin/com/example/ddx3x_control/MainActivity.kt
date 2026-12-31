@@ -1,4 +1,4 @@
-package com.example.ddx3x_control
+package it.ddx3x.app
 
 import io.flutter.embedding.android.FlutterActivity
 
